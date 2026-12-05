@@ -158,24 +158,28 @@ std::pair<Distance_, Distance_> compute_distance_blocked(
     blocks.reserve(nblocks);
 
     for (I<decltype(nblocks)> b = 0; b < nblocks; ++b) {
-        const auto nobs = prebuilts[b]->num_observations();
-        const auto capped_k = knncolle::cap_k(options.num_neighbors, nobs);
+        if (prebuilts[b]) {
+            const auto nobs = prebuilts[b]->num_observations();
+            const auto capped_k = knncolle::cap_k(options.num_neighbors, nobs);
 
-        knncolle::parallelize(options.num_threads, nobs, [&](const int, const Index_ start, const Index_ length) -> void {
-            const auto searcher = prebuilts[b]->initialize();
-            std::vector<Distance_> cur_distances;
-            for (Index_ i = start, end = start + length; i < end; ++i) {
-                searcher->search(i, capped_k, NULL, &cur_distances);
-                if (cur_distances.size()) {
-                    buffer[accumulated + i] = cur_distances.back();
-                } else {
-                    buffer[accumulated + i] = 0; // i.e., only distance is that to itself.
+            knncolle::parallelize(options.num_threads, nobs, [&](const int, const Index_ start, const Index_ length) -> void {
+                const auto searcher = prebuilts[b]->initialize();
+                std::vector<Distance_> cur_distances;
+                for (Index_ i = start, end = start + length; i < end; ++i) {
+                    searcher->search(i, capped_k, NULL, &cur_distances);
+                    if (cur_distances.size()) {
+                        buffer[accumulated + i] = cur_distances.back();
+                    } else {
+                        buffer[accumulated + i] = 0; // i.e., only distance is that to itself.
+                    }
                 }
-            }
-        });
+            });
 
-        blocks.emplace_back(nobs, buffer + accumulated);
-        accumulated += nobs;
+            blocks.emplace_back(nobs, buffer + accumulated);
+            accumulated += nobs;
+        } else {
+            blocks.emplace_back(0, buffer);
+        }
     }
 
     return compute_distance_blocked(blocks, options);
@@ -264,7 +268,9 @@ std::pair<Distance_, Distance_> compute_distance_blocked(
         for (std::size_t b = start, end = start + length; b < end; ++b) {
             const auto sofar = block_details[b].first;
             const auto cursize = block_details[b].second;
-            prebuilts[b] = builder.build_shared(knncolle::SimpleMatrix(num_dim, cursize, dataptr + sanisizer::product_unsafe<std::size_t>(sofar, num_dim)));
+            if (cursize) {
+                prebuilts[b] = builder.build_shared(knncolle::SimpleMatrix(num_dim, cursize, dataptr + sanisizer::product_unsafe<std::size_t>(sofar, num_dim)));
+            }
         }
     });
 
