@@ -190,6 +190,7 @@ std::pair<Distance_, Distance_> compute_distance_blocked(
  *
  * @tparam Index_ Integer type of the number of cells.
  * @tparam Input_ Numeric type of the input data. 
+ * @tparam Block_ Integer type of the block assignments.
  * @tparam Distance_ Floating-point type of the distances.
  * @tparam Matrix_ Class of the input data matrix for the neighbor search.
  * This should satisfy the `knncolle::Matrix` interface.
@@ -218,7 +219,7 @@ std::pair<Distance_, Distance_> compute_distance_blocked(
     const Index_ num_cells,
     const Input_* const data,
     const Block_* const blocks,
-    const std::size_t num_blocks,
+    const Block_ num_blocks,
     const knncolle::Builder<Index_, Input_, Distance_, Matrix_>& builder,
     Distance_* const buffer,
     const BlockedOptions& options
@@ -243,7 +244,7 @@ std::pair<Distance_, Distance_> compute_distance_blocked(
         // Otherwise, we reorganize the data so that observations from the same batch are in a single block.
         Index_ accumulated = 0;
         auto offsets = sanisizer::create<std::vector<Index_> >(num_blocks);
-        for (std::size_t b = 0; b < num_blocks; ++b) {
+        for (Block_ b = 0; b < num_blocks; ++b) {
             offsets[b] = accumulated;
             block_details[b].first = accumulated;
             accumulated += block_details[b].second; // this won't overflow as we already know that num_cells fits in an Index_.

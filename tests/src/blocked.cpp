@@ -74,8 +74,8 @@ TEST_F(ComputeDistanceBlockedTest, BlockWeights) {
     auto ref3 = mumosa::compute_distance(ndim, sizes[2], first.data() + sanisizer::product_unsafe<std::size_t>(sizes[0] + sizes[1], ndim), *builder, buffer.data(), mumosa::Options());
 
     // By default, weighted by the number of observations if we don't hit 1000.
-    const std::size_t num_blocks = sizes.size();
-    auto block = sizes_to_block(sizes);
+    const int num_blocks = sizes.size();
+    auto block = sizes_to_block<int>(sizes);
     {
         auto out = mumosa::compute_distance_blocked(ndim, nobs, first.data(), block.data(), num_blocks, *builder, buffer.data(), mumosa::BlockedOptions());
         EXPECT_FLOAT_EQ(out.first, (ref1.first * sizes[0] + ref2.first * sizes[1] + ref3.first * sizes[2]) / nobs); 
@@ -115,7 +115,7 @@ TEST_F(ComputeDistanceBlockedTest, EmptyBlocks) {
     // Multiplying block assignments to force the existence of empty (even-numbered) clusters. 
     {
         std::vector<int> sizes { 500, 100, nobs - 600 };
-        const std::size_t num_blocks = sizes.size();
+        const char num_blocks = sizes.size();
 
         auto block = sizes_to_block<char>(sizes);
         auto ref = mumosa::compute_distance_blocked(ndim, nobs, first.data(), block.data(), num_blocks, *builder, buffer.data(), mumosa::BlockedOptions());
@@ -123,7 +123,7 @@ TEST_F(ComputeDistanceBlockedTest, EmptyBlocks) {
         for (auto& b : block) {
             b = b * 2 + 1;
         }
-        auto out = mumosa::compute_distance_blocked(ndim, nobs, first.data(), block.data(), num_blocks * 2 + 1, *builder, buffer.data(), mumosa::BlockedOptions());
+        auto out = mumosa::compute_distance_blocked(ndim, nobs, first.data(), block.data(), static_cast<char>(num_blocks * 2 + 1), *builder, buffer.data(), mumosa::BlockedOptions());
         EXPECT_EQ(ref, out);
     }
 
@@ -159,9 +159,9 @@ TEST_F(ComputeDistanceBlockedTest, FewPoints) {
 
 TEST_F(ComputeDistanceBlockedTest, Rearranged) {
     std::vector<int> sizes { 100, 200, 300, 400, nobs - 1000 };
-    const std::size_t num_blocks = sizes.size();
-
+    const char num_blocks = sizes.size();
     auto block = sizes_to_block<char>(sizes);
+
     std::vector<double> buffer(nobs);
     auto ref = mumosa::compute_distance_blocked(ndim, nobs, first.data(), block.data(), num_blocks, *builder, buffer.data(), mumosa::BlockedOptions());
 
