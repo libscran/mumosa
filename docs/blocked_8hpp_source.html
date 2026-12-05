@@ -258,7 +258,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        <span class="comment">// Otherwise, we reorganize the data so that observations from the same batch are in a single block.</span></div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        Index_ accumulated = 0;</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keyword">auto</span> offsets = sanisizer::create&lt;std::vector&lt;Index_&gt; &gt;(num_blocks);</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">for</span> (std::size_t b = 0; b &lt; num_blocks; ++b) {</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">for</span> (Block_ b = 0; b &lt; num_blocks; ++b) {</div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            offsets[b] = accumulated;</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            block_details[b].first = accumulated;</div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>            accumulated += block_details[b].second; <span class="comment">// this won&#39;t overflow as we already know that num_cells fits in an Index_.</span></div>
