@@ -120,9 +120,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a4ad9074bd5493713b84f09217f42d6c0" id="r_a4ad9074bd5493713b84f09217f42d6c0"><td class="memTemplParams" colspan="2">template&lt;typename Index_ , typename Input_ , typename Distance_ &gt; </td></tr>
 <tr class="memitem:a4ad9074bd5493713b84f09217f42d6c0"><td class="memTemplItemLeft" align="right" valign="top">std::pair&lt; Distance_, Distance_ &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a4ad9074bd5493713b84f09217f42d6c0">compute_distance_blocked</a> (const std::vector&lt; std::shared_ptr&lt; const <a class="elRef" href="https://knncolle.github.io/knncolle/classknncolle_1_1Prebuilt.html">knncolle::Prebuilt</a>&lt; Index_, Input_, Distance_ &gt; &gt; &gt; &amp;prebuilts, Distance_ *const buffer, const <a class="el" href="structmumosa_1_1BlockedOptions.html">BlockedOptions</a> &amp;options)</td></tr>
 <tr class="separator:a4ad9074bd5493713b84f09217f42d6c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac039227453b7ff8df7eb5d62592b2477" id="r_ac039227453b7ff8df7eb5d62592b2477"><td class="memTemplParams" colspan="2">template&lt;typename Index_ , typename Input_ , typename Block_ , typename Distance_ , class Matrix_  = knncolle::Matrix&lt;Index_, Input_&gt;&gt; </td></tr>
-<tr class="memitem:ac039227453b7ff8df7eb5d62592b2477"><td class="memTemplItemLeft" align="right" valign="top">std::pair&lt; Distance_, Distance_ &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ac039227453b7ff8df7eb5d62592b2477">compute_distance_blocked</a> (const std::size_t num_dim, const Index_ num_cells, const Input_ *const data, const Block_ *const blocks, const std::size_t num_blocks, const <a class="elRef" href="https://knncolle.github.io/knncolle/classknncolle_1_1Builder.html">knncolle::Builder</a>&lt; Index_, Input_, Distance_, Matrix_ &gt; &amp;builder, Distance_ *const buffer, const <a class="el" href="structmumosa_1_1BlockedOptions.html">BlockedOptions</a> &amp;options)</td></tr>
-<tr class="separator:ac039227453b7ff8df7eb5d62592b2477"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac16062359dca865c639686a3e60597d1" id="r_ac16062359dca865c639686a3e60597d1"><td class="memTemplParams" colspan="2">template&lt;typename Index_ , typename Input_ , typename Block_ , typename Distance_ , class Matrix_  = knncolle::Matrix&lt;Index_, Input_&gt;&gt; </td></tr>
+<tr class="memitem:ac16062359dca865c639686a3e60597d1"><td class="memTemplItemLeft" align="right" valign="top">std::pair&lt; Distance_, Distance_ &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ac16062359dca865c639686a3e60597d1">compute_distance_blocked</a> (const std::size_t num_dim, const Index_ num_cells, const Input_ *const data, const Block_ *const blocks, const Block_ num_blocks, const <a class="elRef" href="https://knncolle.github.io/knncolle/classknncolle_1_1Builder.html">knncolle::Builder</a>&lt; Index_, Input_, Distance_, Matrix_ &gt; &amp;builder, Distance_ *const buffer, const <a class="el" href="structmumosa_1_1BlockedOptions.html">BlockedOptions</a> &amp;options)</td></tr>
+<tr class="separator:ac16062359dca865c639686a3e60597d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc1aa9b1eba884ed114f58fdb9fd3b19" id="r_adc1aa9b1eba884ed114f58fdb9fd3b19"><td class="memTemplParams" colspan="2">template&lt;typename Index_ , typename Input_ , typename Scale_ , typename Output_ &gt; </td></tr>
 <tr class="memitem:adc1aa9b1eba884ed114f58fdb9fd3b19"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#adc1aa9b1eba884ed114f58fdb9fd3b19">combine_scaled_embeddings</a> (const std::vector&lt; std::size_t &gt; &amp;num_dims, const Index_ num_cells, const std::vector&lt; Input_ * &gt; &amp;embeddings, const std::vector&lt; Scale_ &gt; &amp;scaling, Output_ *const output)</td></tr>
 <tr class="separator:adc1aa9b1eba884ed114f58fdb9fd3b19"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -231,8 +231,8 @@ template&lt;typename Index_ , typename Input_ , typename Distance_ &gt; </div>
 
 </div>
 </div>
-<a id="ac039227453b7ff8df7eb5d62592b2477" name="ac039227453b7ff8df7eb5d62592b2477"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac039227453b7ff8df7eb5d62592b2477">&#9670;&#160;</a></span>compute_distance_blocked() <span class="overload">[3/3]</span></h2>
+<a id="ac16062359dca865c639686a3e60597d1" name="ac16062359dca865c639686a3e60597d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac16062359dca865c639686a3e60597d1">&#9670;&#160;</a></span>compute_distance_blocked() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -262,7 +262,7 @@ template&lt;typename Index_ , typename Input_ , typename Block_ , typename Dista
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::size_t</td>          <td class="paramname"><span class="paramname"><em>num_blocks</em></span>, </td>
+          <td class="paramtype">const Block_</td>          <td class="paramname"><span class="paramname"><em>num_blocks</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -286,6 +286,7 @@ template&lt;typename Index_ , typename Input_ , typename Block_ , typename Dista
   <table class="tparams">
     <tr><td class="paramname">Index_</td><td>Integer type of the number of cells. </td></tr>
     <tr><td class="paramname">Input_</td><td>Numeric type of the input data. </td></tr>
+    <tr><td class="paramname">Block_</td><td>Integer type of the block assignments. </td></tr>
     <tr><td class="paramname">Distance_</td><td>Floating-point type of the distances. </td></tr>
     <tr><td class="paramname">Matrix_</td><td>Class of the input data matrix for the neighbor search. This should satisfy the <code><a class="elRef" href="https://knncolle.github.io/knncolle/classknncolle_1_1Matrix.html">knncolle::Matrix</a></code> interface.</td></tr>
   </table>

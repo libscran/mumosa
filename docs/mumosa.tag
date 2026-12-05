@@ -110,8 +110,8 @@
       <type>std::pair&lt; Distance_, Distance_ &gt;</type>
       <name>compute_distance_blocked</name>
       <anchorfile>namespacemumosa.html</anchorfile>
-      <anchor>ac039227453b7ff8df7eb5d62592b2477</anchor>
-      <arglist>(const std::size_t num_dim, const Index_ num_cells, const Input_ *const data, const Block_ *const blocks, const std::size_t num_blocks, const knncolle::Builder&lt; Index_, Input_, Distance_, Matrix_ &gt; &amp;builder, Distance_ *const buffer, const BlockedOptions &amp;options)</arglist>
+      <anchor>ac16062359dca865c639686a3e60597d1</anchor>
+      <arglist>(const std::size_t num_dim, const Index_ num_cells, const Input_ *const data, const Block_ *const blocks, const Block_ num_blocks, const knncolle::Builder&lt; Index_, Input_, Distance_, Matrix_ &gt; &amp;builder, Distance_ *const buffer, const BlockedOptions &amp;options)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
