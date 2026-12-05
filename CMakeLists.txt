@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.24)
 
 project(
     mumosa
-    VERSION 0.3.0
+    VERSION 0.4.0
     DESCRIPTION "Multi-modal analyses of single-cell data"
     LANGUAGES CXX
 )
@@ -26,7 +26,7 @@ if(MUMOSA_FETCH_EXTERN)
 else()
     find_package(ltla_quickstats 0.2.0 CONFIG REQUIRED)
     find_package(knncolle_knncolle 3.1.0 CONFIG REQUIRED)
-    find_package(ltla_sanisizer 0.2.0 CONFIG REQUIRED)
+    find_package(ltla_sanisizer 0.3.0 CONFIG REQUIRED)
     find_package(libscran_scran_blocks 0.1.0 CONFIG REQUIRED)
 endif()
 
